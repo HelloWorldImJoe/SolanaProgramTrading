@@ -1,0 +1,1040 @@
+{
+  "apifoxProject": "1.0.0",
+  "$schema": {
+    "app": "apifox",
+    "type": "project",
+    "version": "1.2.0"
+  },
+  "info": {
+    "name": "Solana Trading API",
+    "description": "Solana程序化交易API接口文档",
+    "mockRule": {
+      "rules": [],
+      "enableSystemRule": true
+    }
+  },
+  "apiCollection": [
+    {
+      "name": "代币管理",
+      "id": 1001,
+      "auth": {},
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "代币搜索、信息查询、价格监控等接口",
+      "items": [
+        {
+          "name": "搜索代币管理",
+          "api": {
+            "id": "100101",
+            "method": "post",
+            "path": "/api/token/search",
+            "description": "搜索代币",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header11",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1001010",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "symbol": {
+                            "type": "string"
+                          },
+                          "logo_uri": {
+                            "type": "string"
+                          },
+                          "market_cap": {
+                            "type": "number"
+                          },
+                          "volume_24h": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": {
+              "type": "application/json",
+              "jsonSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "搜索关键词或代币地址"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "examples": [
+                {
+                  "mediaType": "application/json",
+                  "value": "{\n  \"query\": \"BONK\"\n}",
+                  "name": "搜索示例"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "信息代币管理",
+          "api": {
+            "id": "100102",
+            "method": "get",
+            "path": "/api/token/info",
+            "description": "获取代币信息",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header12",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [
+                {
+                  "name": "address",
+                  "required": true,
+                  "example": "9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump",
+                  "description": "代币地址",
+                  "id": "query12",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1001020",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "type": "string"
+                        },
+                        "logo_uri": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "price_change_24h": {
+                          "type": "number"
+                        },
+                        "market_cap": {
+                          "type": "number"
+                        },
+                        "volume_24h": {
+                          "type": "number"
+                        },
+                        "last_updated": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": null
+          }
+        },
+        {
+          "name": "价格代币管理",
+          "api": {
+            "id": "100103",
+            "method": "get",
+            "path": "/api/token/price",
+            "description": "获取代币价格",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header13",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [
+                {
+                  "name": "address",
+                  "required": true,
+                  "example": "9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump",
+                  "description": "代币地址",
+                  "id": "query13",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1001030",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "type": "string"
+                        },
+                        "logo_uri": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "price_change_24h": {
+                          "type": "number"
+                        },
+                        "market_cap": {
+                          "type": "number"
+                        },
+                        "volume_24h": {
+                          "type": "number"
+                        },
+                        "last_updated": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": null
+          }
+        },
+        {
+          "name": "历史代币管理",
+          "api": {
+            "id": "100104",
+            "method": "get",
+            "path": "/api/token/history",
+            "description": "获取代币历史价格",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header14",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [
+                {
+                  "name": "address",
+                  "required": true,
+                  "example": "9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump",
+                  "description": "代币地址",
+                  "id": "query14",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1001040",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string"
+                        },
+                        "history": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "timestamp": {
+                                "type": "integer"
+                              },
+                              "price": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "监控管理",
+      "id": 1002,
+      "auth": {},
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "价格监控、自动交易等接口",
+      "items": [
+        {
+          "name": "启动监控管理",
+          "api": {
+            "id": "100201",
+            "method": "post",
+            "path": "/api/monitor/start",
+            "description": "启动价格监控",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header21",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1002010",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": {
+              "type": "application/json",
+              "jsonSchema": {
+                "type": "object",
+                "properties": {
+                  "token_address": {
+                    "type": "string",
+                    "description": "代币地址"
+                  },
+                  "buy_price": {
+                    "type": "number",
+                    "description": "买入价格"
+                  },
+                  "sell_price": {
+                    "type": "number",
+                    "description": "卖出价格"
+                  },
+                  "buy_amount": {
+                    "type": "number",
+                    "description": "买入数量"
+                  },
+                  "sell_amount": {
+                    "type": "number",
+                    "description": "卖出数量"
+                  },
+                  "monitor_buy": {
+                    "type": "boolean",
+                    "description": "是否监控买入"
+                  },
+                  "monitor_sell": {
+                    "type": "boolean",
+                    "description": "是否监控卖出"
+                  },
+                  "auto_trade": {
+                    "type": "boolean",
+                    "description": "是否自动交易"
+                  },
+                  "check_interval": {
+                    "type": "integer",
+                    "description": "检查间隔（秒）"
+                  },
+                  "signal_cooldown": {
+                    "type": "integer",
+                    "description": "信号冷却时间（秒）"
+                  }
+                },
+                "required": [
+                  "token_address",
+                  "check_interval"
+                ]
+              },
+              "examples": [
+                {
+                  "mediaType": "application/json",
+                  "value": "{\n  \"token_address\": \"9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump\",\n  \"buy_price\": 0.000001,\n  \"sell_price\": 0.000002,\n  \"buy_amount\": 0.01,\n  \"sell_amount\": 1000,\n  \"monitor_buy\": true,\n  \"monitor_sell\": true,\n  \"auto_trade\": false,\n  \"check_interval\": 30,\n  \"signal_cooldown\": 300\n}",
+                  "name": "监控配置示例"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "{Session_Id}监控管理",
+          "api": {
+            "id": "100202",
+            "method": "post",
+            "path": "/api/monitor/stop/{session_id}",
+            "description": "停止监控",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header22",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [
+                {
+                  "name": "session_id",
+                  "required": true,
+                  "example": "uuid-session-id",
+                  "description": "session_id参数",
+                  "id": "path22",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1002020",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "string"
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": null
+          }
+        },
+        {
+          "name": "{Session_Id}监控管理",
+          "api": {
+            "id": "100203",
+            "method": "get",
+            "path": "/api/monitor/status/{session_id}",
+            "description": "获取监控状态",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header23",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [
+                {
+                  "name": "session_id",
+                  "required": true,
+                  "example": "uuid-session-id",
+                  "description": "session_id参数",
+                  "id": "path23",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1002030",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "string"
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "交易管理",
+      "id": 1003,
+      "auth": {},
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "买入、卖出、打赏等交易接口",
+      "items": [
+        {
+          "name": "买入交易管理",
+          "api": {
+            "id": "100301",
+            "method": "post",
+            "path": "/api/trade/buy",
+            "description": "买入代币",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header31",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1003010",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "signature": {
+                          "type": "string"
+                        },
+                        "success": {
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": {
+              "type": "application/json",
+              "jsonSchema": {
+                "type": "object",
+                "properties": {
+                  "token_address": {
+                    "type": "string",
+                    "description": "代币地址"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "SOL数量"
+                  },
+                  "slippage_bps": {
+                    "type": "integer",
+                    "description": "滑点设置（基点）"
+                  }
+                },
+                "required": [
+                  "token_address",
+                  "amount"
+                ]
+              },
+              "examples": [
+                {
+                  "mediaType": "application/json",
+                  "value": "{\n  \"token_address\": \"9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump\",\n  \"amount\": 0.01,\n  \"slippage_bps\": 50\n}",
+                  "name": "买入示例"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "卖出交易管理",
+          "api": {
+            "id": "100302",
+            "method": "post",
+            "path": "/api/trade/sell",
+            "description": "卖出代币",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header32",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1003020",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "signature": {
+                          "type": "string"
+                        },
+                        "success": {
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": {
+              "type": "application/json",
+              "jsonSchema": {
+                "type": "object",
+                "properties": {
+                  "token_address": {
+                    "type": "string",
+                    "description": "代币地址"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "代币数量"
+                  },
+                  "slippage_bps": {
+                    "type": "integer",
+                    "description": "滑点设置（基点）"
+                  }
+                },
+                "required": [
+                  "token_address",
+                  "amount"
+                ]
+              },
+              "examples": [
+                {
+                  "mediaType": "application/json",
+                  "value": "{\n  \"token_address\": \"9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump\",\n  \"amount\": 1000,\n  \"slippage_bps\": 50\n}",
+                  "name": "卖出示例"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "打赏交易管理",
+          "api": {
+            "id": "100303",
+            "method": "post",
+            "path": "/api/trade/tip",
+            "description": "发送打赏",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header33",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1003030",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "signature": {
+                          "type": "string"
+                        },
+                        "success": {
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": {
+              "type": "application/json",
+              "jsonSchema": {
+                "type": "object",
+                "properties": {
+                  "recipient": {
+                    "type": "string",
+                    "description": "接收方钱包地址"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "SOL数量"
+                  }
+                },
+                "required": [
+                  "recipient",
+                  "amount"
+                ]
+              },
+              "examples": [
+                {
+                  "mediaType": "application/json",
+                  "value": "{\n  \"recipient\": \"9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump\",\n  \"amount\": 0.001\n}",
+                  "name": "打赏示例"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "钱包管理",
+      "id": 1004,
+      "auth": {},
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "钱包导入、余额查询等接口",
+      "items": [
+        {
+          "name": "导入钱包管理",
+          "api": {
+            "id": "100401",
+            "method": "post",
+            "path": "/api/wallet/import",
+            "description": "导入钱包",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header41",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1004010",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "public_key": {
+                          "type": "string"
+                        },
+                        "balance": {
+                          "type": "number"
+                        },
+                        "token_balances": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": {
+              "type": "application/json",
+              "jsonSchema": {
+                "type": "object",
+                "properties": {
+                  "private_key": {
+                    "type": "string",
+                    "description": "钱包私钥"
+                  }
+                },
+                "required": [
+                  "private_key"
+                ]
+              },
+              "examples": [
+                {
+                  "mediaType": "application/json",
+                  "value": "{\n  \"private_key\": \"your_private_key_here\"\n}",
+                  "name": "导入示例"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "{Public_Key}钱包管理",
+          "api": {
+            "id": "100402",
+            "method": "get",
+            "path": "/api/wallet/balance/{public_key}",
+            "description": "获取钱包余额",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header42",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [
+                {
+                  "name": "public_key",
+                  "required": true,
+                  "example": "9raUVuzeWUk53co63M4WXLWPWE4Xc6Lpn7RS9dnkpump",
+                  "description": "public_key参数",
+                  "id": "path42",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1004020",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "string"
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "系统管理",
+      "id": 1005,
+      "auth": {},
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "系统健康检查等接口",
+      "items": [
+        {
+          "name": "健康检查",
+          "api": {
+            "id": "100501",
+            "method": "get",
+            "path": "/health",
+            "description": "系统健康检查",
+            "parameters": {
+              "header": [
+                {
+                  "name": "Content-Type",
+                  "required": true,
+                  "example": "application/json",
+                  "description": "请求内容类型",
+                  "id": "header51",
+                  "type": "string",
+                  "enable": true
+                }
+              ],
+              "query": [],
+              "path": [],
+              "body": []
+            },
+            "responses": [
+              {
+                "id": "resp1005010",
+                "code": 200,
+                "name": "成功",
+                "jsonSchema": {
+                  "type": "string"
+                },
+                "description": ""
+              }
+            ],
+            "requestBody": null
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "name": "开发环境",
+      "baseUrl": "http://localhost:3000",
+      "baseUrls": {
+        "default": "http://localhost:3000"
+      }
+    }
+  ],
+  "projectSetting": {
+    "language": "zh-CN",
+    "apiStatuses": [
+      "developing",
+      "testing",
+      "released",
+      "deprecated"
+    ]
+  }
+}
