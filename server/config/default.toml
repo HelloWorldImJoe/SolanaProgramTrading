@@ -1,0 +1,14 @@
+[server]
+port = 3000
+host = "127.0.0.1"
+
+[solana]
+rpc_url = "https://solana-rpc.publicnode.com"
+commitment = "confirmed"
+
+[phantom]
+api_url = "https://api.phantom.app"
+
+[jupiter]
+quote_api = "https://quote-api.jup.ag/v6/quote"
+swap_api = "https://quote-api.jup.ag/v6/swap"
